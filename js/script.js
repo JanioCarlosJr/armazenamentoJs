@@ -27,9 +27,18 @@ const inputApelido = document.querySelector('#input-apelido')
 const salvarApelido = document.querySelector('#btn-salvar-apelido')
 const apelidoSalvo = document.querySelector('#apelido-salvo')
 
-salvarApelido.addEventListener('submit', function(event) {
+let apelidoPadrao = localStorage.getItem('apelidoUsuario')
+
+if (apelidoPadrao == "" || apelidoPadrao == null) {
+  apelidoSalvo.textContent = "Visitante"
+} else {  
+  apelidoSalvo.textContent = localStorage.getItem('apelidoUsuario')
+}
+
+salvarApelido.addEventListener('click', function(event) {
   const apelido = inputApelido.value.trim()
-  console.log(apelido)  
+  localStorage.setItem('apelidoUsuario', apelido)
+  apelidoSalvo.textContent = apelido
 })
 
 
