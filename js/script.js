@@ -27,13 +27,10 @@ const inputApelido = document.querySelector('#input-apelido')
 const salvarApelido = document.querySelector('#btn-salvar-apelido')
 const apelidoSalvo = document.querySelector('#apelido-salvo')
 
-salvarApelido.addEventListener('input', function(event) {
-  const nomeDigitado = event.valor.trim()
-  apelidoSalvo.textContent = nomeDigitado
-  
-  localStorage.setItem('apelidoUsuario', apelidoSalvo.textContent)
+salvarApelido.addEventListener('submit', function(event) {
+  const apelido = inputApelido.value.trim()
+  console.log(apelido)  
 })
-
 
 
 
