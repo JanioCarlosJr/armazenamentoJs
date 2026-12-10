@@ -22,7 +22,7 @@
 
 // Escreva o código do Bloco 1 abaixo:
 
-// 1.1 
+// 1.1 e 1.2
 const inputApelido = document.querySelector('#input-apelido')
 const salvarApelido = document.querySelector('#btn-salvar-apelido')
 const apelidoSalvo = document.querySelector('#apelido-salvo')
@@ -40,7 +40,6 @@ salvarApelido.addEventListener('click', function(event) {
   localStorage.setItem('apelidoUsuario', apelido)
   apelidoSalvo.textContent = apelido
 })
-
 
 
 /* ==========================================================================
@@ -61,7 +60,26 @@ salvarApelido.addEventListener('click', function(event) {
 
 // Escreva o código do Bloco 2 abaixo:
 
+const limparApelido = document.querySelector('#btn-limpar-apelido')
 
+limparApelido.addEventListener('click', function(event) {
+  localStorage.removeItem('apelidoUsuario')
+})
+
+const trocarTema = document.querySelector('#btn-tema')
+
+let temaPreferido = localStorage.getItem('temaPreferido')
+
+if (temaPreferido == 'claro') {
+  document.body.classList.add('tema-claro')
+} else {
+  document.body.classList.add()
+}
+
+trocarTema.addEventListener('click', function(event){
+  document.body.classList.add('tema-claro')
+  localStorage.setItem('temaPreferido', 'claro')
+})
 
 
 
