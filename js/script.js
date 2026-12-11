@@ -72,8 +72,6 @@ let temaPreferido = localStorage.getItem('temaPreferido')
 
 if (temaPreferido == 'claro') {
   document.body.classList.add('tema-claro')
-} else {
-  document.body.classList.add()
 }
 
 trocarTema.addEventListener('click', function(event){
@@ -102,6 +100,20 @@ trocarTema.addEventListener('click', function(event){
 
 // Escreva o código do Bloco 3 abaixo:
 
+const formAnotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector('#input-anotacao');
+const listaAnotacoes = document.querySelector('#lista-anotacoes');
+const totalAnotacoes = document.querySelector('#total-anotacoes');
+
+let notasJson = JSON.parse(localStorage.getItem('minhasNotas'))
+
+if (notasJson == null) {
+  notasJson = []
+}
+
+function renderizarNotas() {
+  
+}
 
 
 
